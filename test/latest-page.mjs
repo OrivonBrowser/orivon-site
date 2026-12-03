@@ -1,5 +1,5 @@
 // A start page of the latest.orivonstack.eth folder for a release that is not out yet, in the format of
-// orivon-mvp's release pinner (scripts/pin-releases.sh, start_page). fixtures/latest-start-page-v0.0.8.html is
+// orivon-mvp's release pinner (scripts/hosting/pin-releases.sh, start_page). fixtures/latest-start-page-v0.0.8.html is
 // the real one, as published for v0.0.8. Takes [name, size in bytes] pairs.
 export function startPage(version, files) {
   const items = files.map(([name, size]) => `<li><a href="./${name}" download>${name}</a> <span>${Math.round(size / 1e6)} MB</span></li>`);
