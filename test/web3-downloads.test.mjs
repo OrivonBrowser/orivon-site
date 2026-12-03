@@ -35,7 +35,7 @@ function load(src, search = '') {
 }
 const web3 = (search) => load(SRC.replace("var LATEST = '';", `var LATEST = '${LATEST}';`), search);
 const mb = (bytes) => Math.round(bytes / 1e6);
-// The folder's names with `latest` in place of the version (orivon-mvp scripts/pin-releases.sh).
+// The folder's names with `latest` in place of the version (orivon-mvp scripts/hosting/pin-releases.sh).
 const UNVERSIONED = {
   'win-x64': 'Orivon-Setup-latest-x64.exe', 'mac-arm64': 'Orivon-latest-arm64.dmg', 'mac-x64': 'Orivon-latest-x64.dmg',
   'linux-deb': 'orivon_latest_amd64.deb', 'linux-appimage': 'Orivon-latest-x86_64.AppImage',

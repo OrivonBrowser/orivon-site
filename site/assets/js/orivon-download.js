@@ -92,7 +92,7 @@
   // Microsoft Store: setting productId (from Partner Center) switches every Store link to it.
   var STORE = { productId: '9MXV3FNMFBP4', pfn: 'OrivonBrowser.OrivonBrowser_vv109psb4rm8a', name: 'Orivon Browser' };
   var WINGET_ID = 'Orivon.Browser.Preview';
-  var MAC_CMD = 'curl -fsSL https://raw.githubusercontent.com/OrivonBrowser/orivon-mvp/main/scripts/install-macos.sh | bash';
+  var MAC_CMD = 'curl -fsSL https://raw.githubusercontent.com/OrivonBrowser/orivon-mvp/main/scripts/release/install-macos.sh | bash';
   var MAC_CMD_SHORT = 'curl -fsSL \u2026/install-macos.sh | bash';
   // The "Open in Orivon" link needs a released Orivon that handles orivon: links. Keep false until one is out.
   var OPEN_IN_ORIVON = false;
@@ -140,7 +140,7 @@
   // release:end
 
   // The latest folder holds the newest release's files twice: under their own names, and with `latest` in place of
-  // the version (orivon-mvp scripts/pin-releases.sh): Orivon-Setup-latest-x64.exe, orivon_latest_amd64.deb. Until its
+  // the version (orivon-mvp scripts/hosting/pin-releases.sh): Orivon-Setup-latest-x64.exe, orivon_latest_amd64.deb. Until its
   // start page is read, the Web3 build shows the baked version and sizes at once, but downloads those names, which a
   // newer release keeps valid, and shows no digest or CID, which it would not.
   var BAKED = FALLBACK;
@@ -246,7 +246,7 @@
   }
 
   // ---- release model from the latest folder (the Web3 build) ----------------------------------
-  // Its start page is written by orivon-mvp's release pinner (scripts/pin-releases.sh, start_page): <title>Orivon
+  // Its start page is written by orivon-mvp's release pinner (scripts/hosting/pin-releases.sh, start_page): <title>Orivon
   // <version></title>, then <a href="./<file>" download><file></a> <span><n> MB</span> for each file; sizes are the
   // whole MB that page shows. The digests and the CID come from the release's ipfs.json, which the pinner puts next
   // to it (manifest, optional: older folders have none), or from the baked release when it is the same file.

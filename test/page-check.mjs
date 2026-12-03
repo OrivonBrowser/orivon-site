@@ -192,7 +192,7 @@ const BAKED = readFileSync(join(site, 'assets/js/orivon-download.js'), 'utf8').m
 const hrefs = (page, sel) => page.locator(sel).evaluateAll((els) => els.map((e) => e.getAttribute('href')));
 const shaShown = (page) => page.locator('[data-dl-sha]').evaluateAll((els) => els.filter((e) => !e.hidden).length);
 const V009_KEYS = ['Orivon-Setup-0.0.9-x64.exe', 'Orivon-0.0.9-arm64.dmg', 'Orivon-0.0.9-x64.dmg', 'orivon_0.0.9_amd64.deb', 'Orivon-0.0.9-x86_64.AppImage'];
-// The folder's names with `latest` in place of the version (orivon-mvp scripts/pin-releases.sh), in page order.
+// The folder's names with `latest` in place of the version (orivon-mvp scripts/hosting/pin-releases.sh), in page order.
 const UNVERSIONED = ['Orivon-Setup-latest-x64.exe', 'Orivon-latest-arm64.dmg', 'Orivon-latest-x64.dmg', 'orivon_latest_amd64.deb', 'Orivon-latest-x86_64.AppImage'];
 await scenario('web3, linux: the newest release in the folder, from the folder, with its digests and CID', { os: 'linux', query: '', web3: true }, async (page) => {
   assert.equal(await page.locator('[data-dl="auto"]').first().getAttribute('href'), LATEST + 'orivon_0.0.9_amd64.deb');
@@ -226,7 +226,7 @@ await scenario('web3, macOS: the .dmg from the folder, the install command as it
   // Chromium tells the host's architecture: the .dmg for that one.
   const arch = await page.evaluate(() => document.documentElement.dataset.arch);
   assert.equal(await page.locator('[data-dl="alt"]').getAttribute('href'), LATEST + `Orivon-0.0.9-${arch}.dmg`);
-  assert.match(await text(page, '#cmd-mac'), /^curl -fsSL https:\/\/raw\.githubusercontent\.com\/OrivonBrowser\/orivon-mvp\/main\/scripts\/install-macos\.sh \| bash$/);
+  assert.match(await text(page, '#cmd-mac'), /^curl -fsSL https:\/\/raw\.githubusercontent\.com\/OrivonBrowser\/orivon-mvp\/main\/scripts\/release\/install-macos\.sh \| bash$/);
 });
 // Without JavaScript the page names no version, size or digest the folder may no longer hold.
 const noReleaseFacts = async (page) => {
