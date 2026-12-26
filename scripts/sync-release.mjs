@@ -141,7 +141,6 @@ function renderHtml(html, rel) {
   }
   sub(/(data-dl-version>)[^<]*(<)/g, (_, p, s) => p + rel.tag + s, 'version label');
   sub(/(data-dl-notes href=")[^"]*(")/g, (_, p, s) => p + `${GH}/releases/tag/${rel.tag}` + s, 'release notes link');
-  sub(/(data-dl-source href=")[^"]*(")/g, (_, p, s) => p + `${GH}/tree/${rel.tag}` + s, 'source link');
   sub(/(data-dl-ipfs>)[^<]*(<)/g, (_, p, s) => p + `ipfs://${rel.cid.slice(0, 6)}…${rel.cid.slice(-4)}` + s, 'IPFS CID');
   return out;
 }

@@ -200,7 +200,6 @@ await scenario('web3, linux: the newest release in the folder, from the folder, 
   assert.equal(await page.locator('[data-dl="alt"]').getAttribute('href'), LATEST + 'Orivon-0.0.9-x86_64.AppImage');
   assert.deepEqual(await hrefs(page, '[data-dl-asset]'), V009_KEYS.map((n) => LATEST + n));
   assert.equal(await text(page, '[data-dl-version]'), 'v0.0.9');
-  assert.equal(await page.locator('[data-dl-source]').getAttribute('href'), 'https://github.com/OrivonBrowser/orivon-mvp/tree/v0.0.9');
   assert.equal(await shaShown(page), 5, 'every digest from the ipfs.json in the folder');
   assert.equal(await page.locator('[data-dl-sha="linux-deb"]').textContent(), digest009(4));
   assert.equal(await page.locator('[data-dl-ipfs]').getAttribute('title'), 'ipfs://' + CID_009);
@@ -234,7 +233,6 @@ const noReleaseFacts = async (page) => {
   assert.equal(await text(page, '[data-dl-version]'), 'latest');
   assert.equal(await page.locator('[data-dl-size="linux-deb"]').first().textContent(), '');
   assert.equal(await page.locator('[data-dl-notes]').getAttribute('href'), 'https://github.com/OrivonBrowser/orivon-mvp/releases/latest');
-  assert.equal(await page.locator('[data-dl-source]').getAttribute('href'), 'https://github.com/OrivonBrowser/orivon-mvp');
   assert.equal(await vis(page, '[data-dl-checksums]'), false);
   assert.doesNotMatch(await page.locator('body').innerText(), new RegExp(BAKED.replace(/\./g, '\\.')));
 };
