@@ -80,7 +80,6 @@ function web3Downloads(dir) {
     out = sub(out, /(<[^>]* data-dl-checksums)>/g, (_, p) => p + ' hidden>', 'checksum list');
     out = sub(out, /(data-dl-version>)[^<]*(<)/g, (_, p, s) => p + 'latest' + s, 'version label');
     out = sub(out, /(data-dl-notes href=")[^"]*(")/g, (_, p, s) => p + `${GH}/releases/latest` + s, 'release notes link');
-    out = sub(out, /(data-dl-source href=")[^"]*(")/g, (_, p, s) => p + GH + s, 'source link');
     if (/releases\/download\//.test(out)) throw new Error('build: a GitHub download link is left in build-web3/index.html');
     if ([`/${tag}`, `>${tag}<`, `-${v}-`, `_${v}_`].some((x) => out.includes(x))) {
       throw new Error(`build: the baked version ${tag} is left in build-web3/index.html`);
